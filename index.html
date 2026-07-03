@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nos seguimos encontrando</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4efe6;
+      color: #2c2c2c;
+    }
+
+    /* PORTADA */
+    .portada {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 520px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: none;
+      background: #355b3a;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2f4a2f;
+    }
+
+    /* DIARIO */
+    .diario {
+      display: none;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .sub {
+      opacity: 0.7;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .tarjeta {
+      width: 220px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.03);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .tarjeta p {
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      max-width: 520px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .close {
+      margin-top: 15px;
+      cursor: pointer;
+      color: #355b3a;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<div class="portada" id="portada">
+  <div class="card">
+    <h1>Nos seguimos encontrando</h1>
+
+    <p>
+        Esto es “Nos seguimos encontrando”.<br>
+
+        Milagritos no queria dejar de estar presente y pues esta es una forma de estar un poco cerca esta semana, aunque estemos en cosas distintas.
+        Además a mi pollito le encanta estar en la compu! asi que me pareció buena y idea hacer algo como esto! <br>hay que innovar! <br>
+        asi que nada, es eso,
+        nos seguimos encontrando, de alguna forma.
+
+    <button onclick="empezar()">Empezar</button>
+  </div>
+</div>
+
+<!-- DIARIO -->
+<div class="diario" id="diario">
+
+  <h1>Para que no te olvides de mi ;) </h1>
+  <p class="sub">Solo podes abrir el del día que corresponde! No vale hacer trampa!<br> te amo </p>
+
+  <div class="grid">
+
+    <div class="tarjeta" onclick="abrir('Viernes 3 de Julio',
+    'Hola pollito! Si estás leyendo esto es porque, dentro de todo, quedó como quería. jiji. Espero que esta aventura sea tan agradable para vos como lo fue para mí hacerla pensando en vos. Te amo mucho, eso es todo por hoy... dejate sorprender el resto de los días.')">
+      <img src="img/foto1.jpeg" />
+      <p>3 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Sabado 4 de Julio',
+    'Hola pollito! no se cuando veas esto peeero! oficialmente cumpliste tu objetivo! terminaste esta primer etapa de facu! soy testigo de que este camino no ha sido para nada facil pero me parece importantisimo destacar tu constancia y tu resiliencia para día a día superar cada obstaculo! que orgullo que me da, espero que vos tambien lo sientas asi, te felicito mi amor! seguramente te estoy extrañando un monton! espero que vayas o hayas ido al cov! sin sentir culpa y pudiendo disfrutar de tu gente! te amo <br><br> quise poner el link de spotify de una canción y no pude asi que te quedarás con la duda... jjijij<br><br><br> obvio no, buscala si te apetece Para Ir de Camilo Eque, Barrio Sur chau vida te amo tres millones 🤟 🤟 🤟  ')"> 
+      <img src="img/foto2.jpeg" /> 
+      <p>4 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Domingo 5 de Julio',
+    'Hola Hola! ya es domingo! generalmente los domingos estando lejos de mi casa me hacen extrañar de más! y probablemente tenga doble extrañitis, a mi casa y a vos! <br> Espero hoy sea un hermoso domingo, que vayas a lo de la Tere, no se si irán tus primitos pequeños pero ojalá que si y que puedas verlos a los bebotes! <br> te extraño mucho, esto lo escribo antes pero me conozco y te aseguro que debo estar pensando mucho en vos! adios  🐥')">
+      <img src="img/foto3.jpeg" />
+      <p>5 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Lunes 6 de Julio',
+    'Arranca la semana bebita! probablemente hayas madrugado para seguir avanzando en este camino! Espero que arranques motivada, teniendo en cuenta todo lo logrado hasta hoy, que puedas mirar para atras y elijas afrontar lo que queda sabiendo de lo que sos capaz! sos maravillosa Candelaria. <br> Ojalá puedas algún día verte de la manera en la que te veo y entiendas lo asombrosa y lo admirable que sos. Que orgullo y bendición poder caminar con vos. Te amo y te extraño')">
+      <img src="img/foto4.jpeg" />
+      <p>6 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Martes 7 de Julio',
+    'Hola Pollito! Espero que hoy sea un gran día! Milagritos de seguro extrañandote muchisimo, quiero verte, mientras escribo esto tambien te extraño jeje<br><br> Yo se que a veces escucho musica medio extraña y que no te agrada tantisimo pero me sucede mucho de escuchar canciones y pensar en vos mientras las escucho aqui va una! para mi pollito lector: La buena lectura de Papina de Palma jejej tiene un nombre chistoso la mujer, pero siento que te agradaría escuchar esto, quizás te sentis identificada! ')">
+      <img src="img/foto5.jpeg" />
+      <p>7 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Miercoles 8 de Julio',
+    'LLEGAMOS A LA MITAD DE LA SEMANA! <br> Espero que en alguno de estos dias hayas podido ir a lo de la Yayi y poder estar tranquila sin sentir culpa! Y que comas riquisimo! <br> Hace un rato veia fotos y vi una que me habias mandando con un joystick de la play y me acordé cuando jugabamos roblox! mi pollito jugaba conmigo te amo. <br> Espero que volvamos a jugar o sino cuando vengas a mi casa jugamos algo jijiji te amo y extraño  ')">
+      <img src="img/foto6.jpeg" />
+      <p>8 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Jueves 9 de Julio',
+    'HOLA POLLITO! QUE DÍA ES HOY!? Así es! Día de la Independencia! Eso quiere decirrr... QUE PODRAS LUCIR TU ESCARAPELA DE POLLITO! HERMOSA! vas a tener que usarla y sacarte foto jijij. Te amo y ojala comas algo rico y patriota! ')">
+      <img src="img/foto7.jpeg" />
+      <p>9 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Viernes 10 de Julio',
+    'Ha llegado el final de esta travesia! No se como habrán estado esto dias, se que que Dios se debe haber hecho presente en cada uno de ellos, asi que sé que debe haber sido todo hermoso! Lo que si se que te estoy extrañando muchisimo, me falta mi dupla, mi compañera, mi todo...<br> Fuera de joda que me parece hermoso saber que te conocí gracias a esto, y que de alguna manera estando acá, estas conmigo porque transformaste mi corazón, donde quiera que voy llevo un poco de vos, de todo eso que aprendo cotiadianamente de vos. Ya te lo dije, pero que bendecida que soy de caminar a tu lado. Haces mi vida más bonita todos los dias. Gracias por permitirme ser parte de tu vida y por ser parte de la mia. Vales la vida Candelaria. Te amo y te extraño Falta poquito! ')">
+      <img src="img/foto8.jpeg" />
+      <p>10 de julio</p>
+    </div>
+
+    <div class="tarjeta" onclick="abrir('Sabado 11 de Julio',
+    'Y bueno! Tecnicamente este es el final pero llego el sabado a la mañana asi que no se! yo lo hago! jijiji Nada este sera un mensaje de cierre, espero que dentro de todo te haya agradado esta manera de hacerme presente! me sentí bastante hacker! Pero es porque me gusta hacerme presente en distintos momentos! Te amo con todo mi corazón! <br><br><br> Y recordá: Vos feliz me hace feliz! te amo pollito. Nos juntemos porfi! ')">
+      <img src="img/foto9.jpeg" />
+      <p>11 de julio</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="titulo"></h2>
+    <p id="texto"></p>
+    <div class="close" onclick="cerrar()">Cerrar</div>
+  </div>
+</div>
+
+<script>
+function empezar() {
+  document.getElementById("portada").style.display = "none";
+  document.getElementById("diario").style.display = "block";
+}
+
+function abrir(t, txt) {
+  document.getElementById("titulo").innerText = t;
+  document.getElementById("texto").innerHTML = txt;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function cerrar() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
